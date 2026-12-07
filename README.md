@@ -120,6 +120,9 @@ December 7, 2026.
 These links explain the failure classes behind the rules. Shipcheck does not claim to
 reproduce or replace the fixes in those projects.
 
+The [design evidence](docs/design-evidence.md) maps additional public failures to each rule
+and separates checks that work on static files from those that still require a runtime probe.
+
 ## Current limits
 
 - Shipcheck validates artifact structure and configuration. It does not prove model quality,

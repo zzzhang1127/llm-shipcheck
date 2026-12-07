@@ -184,6 +184,16 @@ class DiffAndReportTests(unittest.TestCase):
             with self.assertRaises(FileNotFoundError):
                 build_manifest(missing)
 
+    def test_manifest_samples_large_non_weight_file(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            write_good_model(root)
+            with (root / "training.log").open("wb") as handle:
+                handle.truncate(16 * 1024 * 1024 + 1)
+            manifest = build_manifest(root)
+            modes = {record.path: record.digest_mode for record in manifest.files}
+            self.assertEqual(modes["training.log"], "prefix-64k")
+
     def test_cli_json_exit_code_and_payload(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

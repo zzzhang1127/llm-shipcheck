@@ -20,6 +20,7 @@ CONFIG_FILES = (
 
 WEIGHT_SUFFIXES = {".safetensors", ".bin", ".pt", ".pth", ".gguf"}
 IGNORED_PARTS = {".git", "__pycache__", ".pytest_cache", ".mypy_cache"}
+FULL_HASH_LIMIT = 16 * 1024 * 1024
 
 
 def load_json(path: Path) -> tuple[dict[str, Any] | None, str | None]:
@@ -79,7 +80,7 @@ def sha256_file(path: Path, limit: int | None = None) -> str:
 def fingerprint_file(path: Path, deep: bool) -> tuple[str | None, str]:
     suffix = path.suffix.lower()
     size = path.stat().st_size
-    if deep or suffix not in WEIGHT_SUFFIXES:
+    if deep or (suffix not in WEIGHT_SUFFIXES and size <= FULL_HASH_LIMIT):
         return sha256_file(path), "full"
     if suffix == ".safetensors" and size >= 8:
         with path.open("rb") as handle:
