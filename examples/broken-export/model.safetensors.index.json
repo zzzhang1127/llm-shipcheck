@@ -1,0 +1,9 @@
+{
+  "metadata": {
+    "total_size": 4096
+  },
+  "weight_map": {
+    "model.embed_tokens.weight": "model-00001-of-00001.safetensors"
+  }
+}
+
